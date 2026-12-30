@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a121a">
+  <meta name="description" content="Warbase için güncel Windows x64 sürümünü indir. Tek oyunculu taktik FPS ve üs yönetimi prototipi.">
+  <title>Warbase P14 • Windows için indir</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="preload" as="image" href="vadi.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg fill="currentColor" viewBox="0 0 110 76" aria-hidden="true"><path d="M0 7h20l18 43 17-35 17 35L90 7h20L80 76H65L55 55 45 76H30Z"/><path fill="#fff" d="M38 0h34l-5 9H43Z"/></svg>
+      WARBASE
+    </div>
+    <nav aria-label="İndirme bilgileri">
+      <span class="access"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>PC prototipi</span>
+      <button class="guide" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Kurulum rehberi</button>
+    </nav>
+  </header>
+  <main>
+    <div class="visual" aria-hidden="true"></div>
+    <section class="hero" aria-labelledby="title">
+      <div class="label"><span>P14</span> TEK OYUNCULU <i></i> FPS + STRATEJİ</div>
+      <h1 id="title">WARBASE</h1>
+      <p>Üssünü kur, birliğine sahadan emir ver ve rakibin son karargâhını yok et.</p>
+      <a class="download" href="Warbase-P14-Windows.zip" download="Warbase-P14-Windows.zip">
+        <svg width="22" height="22" viewBox="0 0 21 21" fill="currentColor" aria-hidden="true"><path d="M0 0h10v10H0zm11 0h10v10H11zM0 11h10v10H0zm11 0h10v10H11z"/></svg>
+        Windows için indir
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+      </a>
+      <div class="meta">Windows x64 <i></i> ZIP · 63,8 MB <i></i> v0.15.0</div>
+    </section>
+    <section class="gallery" aria-label="Oyun içi görüntüler">
+      <button aria-haspopup="dialog">
+        <span class="thumb"><img src="fps.png" alt=""><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+        <span>Saha görünümü</span>
+      </button>
+      <button aria-haspopup="dialog">
+        <span class="thumb"><img src="wheel.png" alt=""><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+        <span>Birlik emirleri</span>
+      </button>
+      <button aria-haspopup="dialog">
+        <span class="thumb"><img src="map.png" alt=""><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+        <span>Üs yönetimi</span>
+      </button>
+    </section>
+  </main>
+  <dialog id="setup" aria-labelledby="setup-title">
+    <div class="dialog-head">
+      <h2 id="setup-title">Kurulum rehberi</h2>
+      <button class="close" aria-label="Kapat" autofocus><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <ol>
+      <li><strong>Paketi indir</strong>“Windows için indir” düğmesiyle tek ZIP dosyasını bilgisayarına kaydet.</li>
+      <li><strong>Dosyaları çıkar</strong>ZIP dosyasına sağ tıkla ve <b>Tümünü Ayıkla</b> seçeneğine tıkla.</li>
+      <li><strong>Warbase.exe dosyasını aç</strong>Çıkardığın klasörden oyunu başlat. Eğitim için <kbd>P</kbd>, maç için <kbd>Enter</kbd>, kontroller için <kbd>H</kbd> tuşunu kullan.</li>
+    </ol>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="caption">
+    <div class="dialog-head">
+      <h2 id="caption"></h2>
+      <button class="close" aria-label="Kapat" autofocus><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <img id="full-image" alt="">
+    <div class="pager">
+      <button id="prev" aria-label="Önceki görüntü"><svg class="icon"><use href="#arrow"/></svg></button>
+      <span id="count" aria-live="polite"></span>
+      <button id="next" aria-label="Sonraki görüntü"><svg class="icon"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
