@@ -52,7 +52,7 @@ li::before{counter-increment:adim;content:counter(adim,decimal-leading-zero);pos
 li strong{display:block;font-size:21px;color:#fff;margin-bottom:5px}
 kbd{font:inherit;color:var(--cyan)}
 #viewer{width:min(94vw,122svh,1280px)}
-#full-image{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+#full-image:not([hidden]),#flight:not([hidden]){display:block;background:#000;width:100%;aspect-ratio:16/9;object-fit:contain}
 .pager{justify-content:center;padding:6px;gap:14px}.pager span{color:var(--cyan);min-width:57px;text-align:center}#prev svg{transform:rotate(180deg)}
 @media(min-aspect-ratio:19/10) and (min-width:1000px){
  .visual{background-size:cover;background-position:82% 46%}

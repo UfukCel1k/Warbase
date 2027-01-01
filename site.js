@@ -1,12 +1,25 @@
 const select = selector => document.querySelector(selector);
 const gallery = [...document.querySelectorAll('.gallery button')];
 const viewer = select('#viewer');
+const clip = select('#flight');
+const photo = select('#full-image');
+viewer.addEventListener('close', () => clip.pause());
 let active = 0;
 
 function showImage(index) {
   active = (index + gallery.length) % gallery.length;
   const card = gallery[active];
-  select('#full-image').src = card.querySelector('img').src;
+  const video = active === 0;
+  clip.hidden = !video;
+  photo.hidden = video;
+  if (video) {
+    clip.currentTime = 0;
+    // Leave playback controls available if the browser requires a second tap.
+    clip.play().catch(() => {});
+  } else {
+    clip.pause();
+    photo.src = card.querySelector('img').src;
+  }
   select('#caption').textContent = card.textContent.trim();
   select('#count').textContent = (active + 1) + ' / ' + gallery.length;
 }
@@ -14,8 +27,8 @@ function showImage(index) {
 select('.guide').onclick = () => select('#setup').showModal();
 gallery.forEach((button, index) => {
   button.onclick = () => {
-    showImage(index);
     viewer.showModal();
+    showImage(index);
   };
 });
 select('#next').onclick = () => showImage(active + 1);
