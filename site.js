@@ -9,10 +9,12 @@ let active = 0;
 function showImage(index) {
   active = (index + gallery.length) % gallery.length;
   const card = gallery[active];
-  const video = active === 0;
+  const video = Boolean(card.dataset.clip);
   clip.hidden = !video;
   photo.hidden = video;
   if (video) {
+    if (clip.getAttribute('src') !== card.dataset.clip) clip.src = card.dataset.clip;
+    clip.setAttribute('aria-label', card.getAttribute('aria-label'));
     clip.currentTime = 0;
     // Leave playback controls available if the browser requires a second tap.
     clip.play().catch(() => {});
